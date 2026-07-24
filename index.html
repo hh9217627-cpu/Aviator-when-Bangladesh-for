@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Aviator Ultimate Pro - Zero Risk Admin Profit Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;850;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * { font-family: 'Montserrat', sans-serif; box-sizing: border-box; user-select: none; }
+        body { background-color: #030508; color: #ffffff; overflow-x: hidden; }
+        .glass-panel { background: rgba(10, 14, 22, 0.96); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .glow-btn { box-shadow: 0 0 25px rgba(239, 68, 68, 0.7); }
+        .glow-green { box-shadow: 0 0 25px rgba(34, 197, 94, 0.7); }
+        @keyframes marquee { 0% { transform: translateX(100%); } 100% { transform: translateX(-100%); } }
+        .animate-marquee { display: inline-block; animation: marquee 18s linear infinite; }
+        @keyframes floatPlane { 0% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-6px) rotate(2deg); } 100% { transform: translateY(0px) rotate(0deg); } }
+        .plane-fly { animation: floatPlane 1.5s ease-in-out infinite; }
+        ::-webkit-scrollbar { width: 4px; height: 4px; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen max-w-md mx-auto border-x border-gray-900 shadow-2xl relative pb-4">
+
+    <!-- AUTHENTICATION SCREEN -->
+    <div id="authScreen" class="fixed inset-0 bg-[#030508] z-50 flex items-center justify-center p-4">
+        <div class="glass-panel w-full max-w-xs rounded-2xl p-4 border border-yellow-500/40 text-xs shadow-2xl space-y-3">
+            <h2 class="text-center font-black text-sm bg-gradient-to-r from-red-500 via-pink-500 to-yellow-400 bg-clip-text text-transparent uppercase">Aviator Pro Login</h2>
+            <div id="authViewMode" class="space-y-2.5">
+                <div id="nameInputWrapper" class="hidden">
+                    <label class="text-[9px] text-green-400 font-bold">Your Name:</label>
+                    <input type="text" id="authName" placeholder="Enter your full name" class="w-full bg-black border border-green-500/50 rounded-lg p-2 text-white font-bold mt-0.5 text-xs">
+                </div>
+                <div>
+                    <label class="text-[9px] text-gray-400 font-bold">Phone Number:</label>
+                    <input type="text" id="authPhone" placeholder="Enter phone number" class="w-full bg-black border border-gray-700 rounded-lg p-2 text-white font-bold mt-0.5 text-xs">
+                </div>
+                <div>
+                    <label class="text-[9px] text-gray-400 font-bold">Password:</label>
+                    <input type="password" id="authPassword" placeholder="Enter password" class="w-full bg-black border border-gray-700 rounded-lg p-2 text-white font-bold mt-0.5 text-xs">
+                </div>
+                <div id="referralInputWrapper" class="hidden">
+                    <label class="text-[9px] text-yellow-400 font-bold">Referral / Agent Code:</label>
+                    <input type="text" id="authReferralCode" placeholder="e.g. AG-9921 (Optional)" class="w-full bg-black border border-yellow-500/50 rounded-lg p-2 text-yellow-400 font-bold mt-0.5 text-xs">
+                </div>
+                <button onclick="handleAuthSubmit()" id="authSubmitBtn" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-black font-black py-2.5 rounded-lg uppercase text-xs glow-green">Login</button>
+                <div class="text-center pt-1">
+                    <button onclick="toggleAuthMode()" id="authSwitchText" class="text-[10px] text-cyan-400 font-bold underline">Don't have an account? Register</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FAKE NOTIFICATION BANNER -->
+    <div id="liveNotificationBanner" class="bg-gradient-to-r from-red-950 via-yellow-600 to-black text-white px-3 py-1 flex justify-between items-center text-[10px] font-black z-40 border-b border-yellow-500/30">
+        <span id="notifText">🎉 Rahul from Kolkata just won ₹30!</span>
+        <span class="text-[8px] bg-black px-1.5 py-0.5 rounded text-yellow-400">LIVE</span>
+    </div>
+
+    <!-- TICKER BAR -->
+    <div class="bg-gradient-to-r from-red-950 via-purple-950 to-black text-[9px] py-1 px-2 text-yellow-400 font-extrabold overflow-hidden whitespace-nowrap border-b border-red-500/20">
+        <span class="animate-marquee">🚀 100% Zero-Risk Company Profit Protection Active 🔥 Ultimate Admin Control & Live Profit/Loss Monitoring! 💰 Get ₹20 Welcome Bonus!</span>
+    </div>
+
+    <!-- HEADER -->
+    <header class="flex justify-between items-center px-3 py-2 glass-panel border-b border-gray-800 sticky top-0 z-30">
+        <div class="flex items-center space-x-1 cursor-pointer" onclick="openModal('adminModal')">
+            <span class="text-sm font-black italic tracking-wider bg-gradient-to-r from-red-500 via-pink-500 to-yellow-400 bg-clip-text text-transparent">AVIATOR</span>
+            <span class="text-[7px] bg-red-600 px-1 py-0.2 rounded font-extrabold text-white">PRO</span>
+        </div>
+        <div class="flex items-center space-x-1">
+            <div onclick="openModal('profileModal')" class="bg-black/90 px-2.5 py-1 rounded-full border border-yellow-500/40 flex items-center space-x-1 cursor-pointer">
+                <span class="w-1.5 h-1.5 rounded-full bg-green-500 animate-ping"></span>
+                <span id="profileNameDisplay" class="text-[10px] text-yellow-400 font-black truncate max-w-[60px]">Joyanto</span>
+                <span class="text-[11px] font-black text-yellow-400" id="userBalance">₹66.00</span>
+            </div>
+            <button onclick="openModal('depositModal')" class="bg-gradient-to-r from-green-500 to-emerald-600 text-black font-black text-[8px] px-2 py-1 rounded-full glow-green uppercase">Deposit</button>
+            <button onclick="openModal('withdrawModal')" class="bg-gradient-to-r from-yellow-500 to-amber-600 text-black font-black text-[8px] px-2 py-1 rounded-full uppercase">Withdraw</button>
+        </div>
+    </header>
+
+    <!-- SUB-NAV -->
+    <div class="flex justify-between items-center px-3 py-1.5 bg-[#060911] border-b border-gray-900 text-[10px]">
+        <button onclick="openModal('referralModal')" class="text-yellow-400 font-bold flex items-center space-x-1">🎁 <span id="navAgentText">Refer & Earn</span></button>
+        <span class="text-gray-500 font-bold text-[9px]" id="agentIdDisplay">Referral ID: Not Active</span>
+        <button onclick="openModal('chatModal')" class="text-cyan-400 font-bold flex items-center space-x-1">💬 <span>Live Support</span></button>
+    </div>
+
+    <!-- HISTORY SCROLLER -->
+    <div id="historyBar" class="flex items-center space-x-1.5 px-3 py-1.5 bg-black/80 overflow-x-auto text-xs border-b border-gray-900 whitespace-nowrap">
+        <span class="text-gray-500 font-black uppercase text-[7px] tracking-widest">History:</span>
+        <span class="px-2 py-0.5 bg-gray-900 text-red-400 rounded-md font-bold text-[9px] border border-gray-800">1.05x</span>
+        <span class="px-2 py-0.5 bg-gray-900 text-yellow-400 rounded-md font-bold text-[9px] border border-gray-800">1.12x</span>
+        <span class="px-2 py-0.5 bg-gray-900 text-red-400 rounded-md font-bold text-[9px] border border-gray-800">1.02x</span>
+        <span class="px-2 py-0.5 bg-gray-900 text-blue-400 rounded-md font-bold text-[9px] border border-gray-800">1.08x</span>
+    </div>
+
+    <!-- MAIN GAME CANVAS -->
+    <main class="flex-1 flex flex-col relative bg-gradient-to-b from-[#0a0f1d] to-[#030508] border-b border-gray-800 min-h-[220px] items-center justify-center">
+        <div class="absolute inset-0 flex flex-col items-center justify-center text-center z-10 px-4">
+            <div id="multiplierDisplay" class="text-5xl md:text-6xl font-black tracking-widest text-white drop-shadow-[0_0_25px_rgba(239,68,68,0.9)]">1.00x</div>
+            <div id="gameStatusText" class="text-[11px] font-black uppercase tracking-widest text-yellow-400 mt-1">Waiting for next round...</div>
+        </div>
+        <div class="relative w-full flex-1 flex items-center justify-center overflow-hidden">
+            <div class="absolute inset-0 opacity-15 bg-[radial-gradient(#ef4444_1.5px,transparent_1.5px)] [background-size:16px_16px]"></div>
+            <div id="planeObject" class="text-5xl plane-fly">✈️</div>
+        </div>
+    </main>
+
+    <!-- LIVE ONLINE PLAYERS & BET LIST -->
+    <div class="bg-black/90 px-3 py-1 flex justify-between items-center text-[9px] border-b border-gray-800 text-gray-400 font-bold">
+        <span>👥 Online Players: <strong id="onlinePlayersCount" class="text-green-400">2,481</strong></span>
+        <span>Total Bets This Round: <strong id="totalBetsRoundDisplay" class="text-yellow-400">₹48,200</strong></span>
+    </div>
+
+    <!-- DOUBLE BETTING PANELS -->
+    <section class="p-2 bg-[#060911] space-y-1.5 border-b border-gray-800">
+        <!-- Panel 1 -->
+        <div class="glass-panel p-2 rounded-xl border border-gray-800 shadow-xl">
+            <div class="flex justify-between items-center mb-1">
+                <div class="flex space-x-1">
+                    <button onclick="setBet(1, 10)" class="bg-gray-800 text-[8px] px-1.5 py-0.5 rounded font-bold text-gray-300">₹10</button>
+                    <button onclick="setBet(1, 50)" class="bg-gray-800 text-[8px] px-1.5 py-0.5 rounded font-bold text-gray-300">₹50</button>
+                    <button onclick="setBet(1, 100)" class="bg-gray-800 text-[8px] px-1.5 py-0.5 rounded font-bold text-gray-300">₹100</button>
+                    <button onclick="setBet(1, 500)" class="bg-gray-800 text-[8px] px-1.5 py-0.5 rounded font-bold text-gray-300">₹500</button>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <span class="text-[7px] text-gray-400 font-bold">Auto</span>
+                    <input type="checkbox" id="autoCheck1" class="accent-red-500 w-3 h-3">
+                    <input type="number" id="autoVal1" value="1.20" class="w-9 bg-black text-center text-[9px] py-0.5 rounded border border-gray-700 text-yellow-400 font-bold">
+                </div>
+            </div>
+            <div class="flex space-x-2">
+                <div class="flex-1 bg-black/80 rounded-lg p-1 border border-gray-800 flex items-center px-2">
+                    <span class="text-gray-500 text-xs font-bold mr-1">₹</span>
+                    <input type="number" id="betAmount1" value="100" class="w-full bg-transparent text-white font-black text-xs focus:outline-none">
+                </div>
+                <button id="betBtn1" onclick="handleBetClick(1)" class="w-24 bg-gradient-to-r from-red-600 to-pink-600 text-white font-extrabold text-[11px] py-2 rounded-lg shadow-lg glow-btn uppercase tracking-wider">BET</button>
+            </div>
+        </div>
+
+        <!-- Panel 2 -->
+        <div class="glass-panel p-2 rounded-xl border border-gray-800 shadow-xl">
+            <div class="flex justify-between items-center mb-1">
+                <div class="flex space-x-1">
+                    <button onclick="setBet(2, 10)" class="bg-gray-800 text-[8px] px-1.5 py-0.5 rounded font-bold text-gray-300">₹10</button>
+                    <button onclick="setBet(2, 50)" class="bg-gray-800 text-[8px] px-1.5 py-0.5 rounded font-bold text-gray-300">₹50</button>
+                    <button onclick="setBet(2, 100)" class="bg-gray-800 text-[8px] px-1.5 py-0.5 rounded font-bold text-gray-300">₹100</button>
+                    <button onclick="setBet(2, 500)" class="bg-gray-800 text-[8px] px-1.5 py-0.5 rounded font-bold text-gray-300">₹500</button>
+                </div>
+                <div class="flex items-center space-x-1">
+                    <span class="text-[7px] text-gray-400 font-bold">Auto</span>
+                    <input type="checkbox" id="autoCheck2" class="accent-red-500 w-3 h-3">
+                    <input type="number" id="autoVal2" value="1.20" class="w-9 bg-black text-center text-[9px] py-0.5 rounded border border-gray-700 text-yellow-400 font-bold">
+                </div>
+            </div>
+            <div class="flex space-x-2">
+                <div class="flex-1 bg-black/80 rounded-lg p-1 border border-gray-800 flex items-center px-2">
+                    <span class="text-gray-500 text-xs font-bold mr-1">₹</span>
+                    <input type="number" id="betAmount2" value="100" class="w-full bg-transparent text-white font-black text-xs focus:outline-none">
+                </div>
+                <button id="betBtn2" onclick="handleBetClick(2)" class="w-24 bg-gradient-to-r from-red-600 to-pink-600 text-white font-extrabold text-[11px] py-2 rounded-lg shadow-lg glow-btn uppercase tracking-wider">BET</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIVE REAL-TIME BETTING LIST -->
+    <section class="p-2 bg-black/90 border-b border-gray-800">
+        <div class="flex justify-between items-center text-[10px] font-black text-gray-400 mb-1 px-1">
+            <span>USER / PLAYER</span>
+            <span>BET (₹)</span>
+            <span>CASH OUT</span>
+        </div>
+        <div id="liveBetsListContainer" class="space-y-1 max-h-28 overflow-y-auto text-[10px]">
+            <!-- Dynamically populated live bets -->
+        </div>
+    </section>
+
+    <!-- MODALS -->
+    <!-- PROFILE MODAL -->
+    <div id="profileModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-3">
+        <div class="glass-panel w-full max-w-xs rounded-2xl p-3.5 relative border border-gray-700 text-xs shadow-2xl space-y-2.5">
+            <h3 class="font-black text-yellow-400 text-center uppercase text-[11px]">My Profile</h3>
+            <div>
+                <label class="text-[9px] text-gray-400 font-bold">Profile Name:</label>
+                <input type="text" id="inputProfileName" value="Joyanto" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold mt-0.5 text-xs">
+            </div>
+            <div>
+                <label class="text-[9px] text-gray-400 font-bold">Phone Number:</label>
+                <input type="text" id="inputUserPhone" value="9932956815" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold mt-0.5 text-xs" readonly>
+            </div>
+            <button onclick="saveProfile()" class="w-full bg-green-600 text-black font-black py-2 rounded-lg uppercase text-[11px]">Save Profile</button>
+            <button onclick="closeModal('profileModal')" class="absolute top-2.5 right-3 text-gray-400 font-bold">✕</button>
+        </div>
+    </div>
+
+    <!-- DEPOSIT MODAL WITH DYNAMIC UPI -->
+    <div id="depositModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-3">
+        <div class="glass-panel w-full max-w-xs rounded-2xl p-3.5 relative border border-green-500/30 text-xs shadow-2xl space-y-2">
+            <h3 class="font-black text-yellow-400 text-center uppercase text-[11px]">Deposit Funds (₹100+)</h3>
+            <div class="bg-white p-2 rounded-xl flex justify-center">
+                <img id="dynamicQrImg" src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=upi://pay?pa=businessmart@ybl&pn=AviatorPro&am=100&cu=INR" alt="QR" class="w-24 h-24">
+            </div>
+            <div class="flex justify-between items-center bg-black/80 p-1.5 rounded-lg border border-gray-800 text-[11px]">
+                <span id="upiIdText" class="text-yellow-400 font-black">businessmart@ybl</span>
+                <button onclick="copyUpi()" class="bg-gray-800 text-white px-2 py-0.5 rounded text-[9px] font-bold">Copy</button>
+            </div>
+            <input type="number" id="depAmountInput" placeholder="Deposit Amount (₹)" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold text-xs">
+            <input type="text" id="depPhone" placeholder="Your Phone Number" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold text-xs">
+            <input type="text" id="depUtr" placeholder="Enter 12-Digit UTR / Ref Number" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold text-xs">
+            <button onclick="submitDeposit()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-black font-black py-2 rounded-lg uppercase glow-green text-[11px]">Submit Deposit</button>
+            <button onclick="closeModal('depositModal')" class="absolute top-2.5 right-3 text-gray-400 font-bold">✕</button>
+        </div>
+    </div>
+
+    <!-- WITHDRAW MODAL -->
+    <div id="withdrawModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-3">
+        <div class="glass-panel w-full max-w-xs rounded-2xl p-3.5 relative border border-yellow-500/30 text-xs shadow-2xl space-y-2">
+            <h3 class="font-black text-yellow-400 text-center uppercase text-[11px]">Withdraw Funds</h3>
+            <p id="withdrawHint" class="text-[9px] text-red-400 text-center font-bold">⚠️ Zero-Risk Company Protection Active: 100% safe payout structure.</p>
+            <input type="text" id="withdrawPhone" placeholder="Phone Number" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold text-xs">
+            <input type="text" id="withdrawUpi" placeholder="Your UPI ID (e.g. user@ybl)" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold text-xs">
+            <input type="number" id="withdrawAmt" placeholder="Amount (₹)" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold text-xs">
+            <button onclick="submitWithdraw()" class="w-full bg-gradient-to-r from-yellow-500 to-amber-600 text-black font-black py-2 rounded-lg uppercase text-[11px]">Request Payout</button>
+            <button onclick="closeModal('withdrawModal')" class="absolute top-2.5 right-3 text-gray-400 font-bold">✕</button>
+        </div>
+    </div>
+
+    <!-- REFERRAL & EARN PORTAL MODAL -->
+    <div id="referralModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-3">
+        <div class="glass-panel w-full max-w-xs rounded-2xl p-3.5 relative border border-blue-500/30 text-xs shadow-2xl space-y-2.5">
+            <h3 class="font-black text-yellow-400 text-center uppercase text-[11px]">Refer & Earn Portal</h3>
+            
+            <div class="space-y-2">
+                <p class="text-[10px] text-gray-300 text-center">Share your referral link. New friends register with their own phone, password & name, get ₹20 bonus, and you earn commission!</p>
+                <div class="bg-black p-2 rounded-lg border border-gray-800 text-center">
+                    <span class="text-gray-400 text-[9px] block">Your Referral Code:</span>
+                    <strong id="myReferralCodeBadge" class="text-green-400 text-xs">AG-9921</strong>
+                </div>
+                <div class="bg-black p-2 rounded-lg border border-gray-800 text-center">
+                    <span class="text-gray-400 text-[9px] block">Your Referral Link:</span>
+                    <span id="refLinkText" class="text-yellow-400 font-bold text-[9px] break-all">https://aviator.pro/?ref=AG-9921</span>
+                </div>
+                <button onclick="copyRefLink()" class="w-full bg-gray-800 text-white font-bold py-1.5 rounded-lg uppercase text-[10px]">Copy Link</button>
+                <div class="bg-black/80 p-2 rounded-lg border border-gray-800 space-y-1">
+                    <div class="flex justify-between text-[10px]"><span>Referral Commission Wallet:</span> <strong id="referralWalletBal" class="text-green-400">₹0.00</strong></div>
+                </div>
+                <button onclick="transferReferralToMain()" class="w-full bg-gradient-to-r from-green-500 to-emerald-600 text-black font-black py-1.5 rounded-lg uppercase text-[10px]">Transfer to Main Wallet</button>
+            </div>
+
+            <button onclick="closeModal('referralModal')" class="absolute top-2.5 right-3 text-gray-400 font-bold">✕</button>
+        </div>
+    </div>
+
+    <!-- LIVE CHAT MODAL (CUSTOMER) -->
+    <div id="chatModal" class="fixed inset-0 bg-black/90 z-50 hidden flex items-center justify-center p-3">
+        <div class="glass-panel w-full max-w-xs rounded-2xl p-3 relative border border-cyan-500/30 text-xs shadow-2xl flex flex-col h-[320px]">
+            <h3 class="font-black text-cyan-400 text-center uppercase mb-1.5 text-[11px]">Live Support Chat</h3>
+            <div id="chatBox" class="flex-1 bg-black/80 rounded-xl p-2 overflow-y-auto space-y-1.5 border border-gray-800 text-[10px]">
+                <div class="text-gray-400 bg-gray-900 p-1.5 rounded-lg">Admin: Welcome to Aviator Support! Share your UTR or issue here.</div>
+            </div>
+            <div class="flex space-x-1 mt-2">
+                <input type="text" id="chatInput" placeholder="Type message..." class="flex-1 bg-black border border-gray-700 rounded-lg px-2 py-1 text-white font-bold text-[11px]">
+                <button onclick="sendChatMessage()" class="bg-cyan-600 text-black font-black px-2.5 py-1 rounded-lg uppercase text-[10px]">Send</button>
+            </div>
+            <button onclick="closeModal('chatModal')" class="absolute top-2.5 right-3 text-gray-400 font-bold">✕</button>
+        </div>
+    </div>
+
+    <!-- MASTER ADMIN PANEL -->
+    <div id="adminModal" class="fixed inset-0 bg-black/95 z-50 hidden flex items-center justify-center p-3">
+        <div class="glass-panel w-full max-w-sm rounded-2xl p-3.5 relative border border-yellow-500/50 text-xs max-h-[90vh] overflow-y-auto shadow-2xl space-y-2.5">
+            <h3 class="text-[11px] font-black text-red-500 text-center uppercase tracking-widest">Master Admin Control Center</h3>
+            <div id="adminLoginBox" class="space-y-2">
+                <p class="text-gray-400 text-center text-[10px]">Enter Admin Password</p>
+                <input type="password" id="adminPassInput" placeholder="Password" class="w-full bg-black border border-gray-700 rounded-lg p-2 text-center text-white font-bold text-xs">
+                <button onclick="verifyAdmin()" class="w-full bg-red-600 text-white font-extrabold py-2 rounded-lg uppercase glow-btn text-[11px]">Unlock Admin</button>
+            </div>
+            <div id="adminDashboard" class="hidden space-y-2.5">
+                
+                <!-- NEW TOP OVERVIEW: TOTAL BETS, USERS, PROFIT/LOSS & ZERO RISK STATUS -->
+                <div class="bg-gradient-to-r from-red-950 via-gray-900 to-black p-3 rounded-xl border border-red-500/60 space-y-2 text-[10px]">
+                    <div class="flex justify-between items-center border-b border-gray-800 pb-1.5">
+                        <span class="text-yellow-400 font-black text-[11px]">📈 Live Company Profit / Loss Overview</span>
+                        <span class="bg-green-600 text-black px-1.5 py-0.5 rounded font-black text-[8px]">100% SECURE</span>
+                    </div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="bg-black/70 p-2 rounded-lg border border-gray-800">
+                            <span class="text-gray-400 block text-[9px]">Total Bets Played:</span>
+                            <strong id="adminTopTotalBets" class="text-yellow-400 text-xs">₹0.00</strong>
+                        </div>
+                        <div class="bg-black/70 p-2 rounded-lg border border-gray-800">
+                            <span class="text-gray-400 block text-[9px]">Active Users Today:</span>
+                            <strong id="adminTopTotalUsers" class="text-cyan-400 text-xs">0</strong>
+                        </div>
+                        <div class="bg-black/70 p-2 rounded-lg border border-gray-800">
+                            <span class="text-gray-400 block text-[9px]">Company Profit / Win:</span>
+                            <strong id="adminTopCompanyProfit" class="text-green-400 text-xs">₹0.00</strong>
+                        </div>
+                        <div class="bg-black/70 p-2 rounded-lg border border-gray-800">
+                            <span class="text-gray-400 block text-[9px]">Company Loss Status:</span>
+                            <strong id="adminTopCompanyLoss" class="text-red-400 text-xs">₹0.00 (Zero Risk)</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADMIN UPI CONFIGURATION PANEL -->
+                <div class="bg-black/70 p-2.5 rounded-xl border border-green-500/50 space-y-1.5 text-[10px]">
+                    <span class="text-green-400 font-black block text-[11px]">💳 Owner UPI ID & QR Setup</span>
+                    <p class="text-[9px] text-gray-400">Set your receiver UPI ID here. Customers will instantly see this for deposits.</p>
+                    <label class="text-[9px] text-gray-300 font-bold">UPI ID (e.g. yourname@ybl):</label>
+                    <input type="text" id="adminUpiInput" placeholder="Enter business UPI ID" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-yellow-400 font-bold text-xs">
+                    <button onclick="saveAdminUpi()" class="w-full bg-green-600 text-black font-black py-1.5 rounded-lg uppercase text-[10px]">Update UPI ID</button>
+                </div>
+
+                <!-- DYNAMIC PROFIT & COMMISSION SETTING PANEL -->
+                <div class="bg-black/70 p-2.5 rounded-xl border border-yellow-500/50 space-y-1.5 text-[10px]">
+                    <span class="text-yellow-400 font-black block text-[11px]">⚙️ Custom Profit & Zero-Risk Percentage</span>
+                    <p class="text-[9px] text-gray-400">Set Company Profit %. Remaining % goes to Customer. Guaranteed 0% risk for company.</p>
+                    <div class="flex space-x-2 items-center">
+                        <div class="flex-1">
+                            <label class="text-[9px] text-gray-300 font-bold">Company Profit (%):</label>
+                            <input type="number" id="adminCompanyProfitPct" value="80" oninput="calculateProfitSplits()" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-red-400 font-bold text-xs">
+                        </div>
+                        <div class="flex-1">
+                            <label class="text-[9px] text-gray-300 font-bold">Customer Profit (%):</label>
+                            <input type="number" id="adminCustomerProfitPct" value="20" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-green-400 font-bold text-xs" readonly>
+                        </div>
+                    </div>
+                    <button onclick="saveAdminProfitConfig()" class="w-full bg-yellow-500 text-black font-black py-1.5 rounded-lg uppercase text-[10px]">Save Profit Distribution</button>
+                </div>
+
+                <!-- SAFE CRASH CONTROL -->
+                <div class="bg-black/70 p-2.5 rounded-xl border border-red-500/50 space-y-1.5 text-[10px]">
+                    <span class="text-red-400 font-black block text-[11px]">🎯 Game Multiplier Control</span>
+                    <p class="text-[9px] text-gray-400">Crash multiplier follows custom company profit rules or manual override.</p>
+                    <input type="number" step="0.01" id="manualTickerInput" placeholder="Set Target Multiplier (e.g. 1.05)" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-yellow-400 font-bold text-xs">
+                    <button onclick="setManualTicker()" class="w-full bg-red-600 text-white font-black py-1.5 rounded-lg uppercase text-[10px]">Set Multiplier</button>
+                    <div class="text-[9px] text-green-300 font-bold" id="tickerStatusText">Status: Zero-Risk Dynamic Profit Active</div>
+                </div>
+
+                <!-- ADMIN LIVE CHAT PANEL -->
+                <div class="bg-black/70 p-2.5 rounded-xl border border-cyan-500/50 space-y-1.5 text-[10px]">
+                    <span class="text-cyan-400 font-black block text-[11px]">💬 Admin Live Support Inbox</span>
+                    <div id="adminChatContainer" class="bg-black p-2 rounded-lg h-32 overflow-y-auto space-y-1 text-[10px] border border-gray-800">
+                        <div class="text-gray-500">No active client messages.</div>
+                    </div>
+                    <div class="flex space-x-1">
+                        <input type="text" id="adminChatInput" placeholder="Reply to customer..." class="flex-1 bg-black border border-gray-700 rounded px-1.5 py-1 text-white font-bold text-[10px]">
+                        <button onclick="sendAdminChatMessage()" class="bg-cyan-600 text-black font-black px-2 py-1 rounded text-[10px] uppercase">Reply</button>
+                    </div>
+                </div>
+
+                <!-- MANUAL BALANCE ADD -->
+                <div class="bg-black/70 p-2.5 rounded-xl border border-gray-800 space-y-1.5 text-[10px]">
+                    <span class="text-yellow-400 font-black block text-[11px]">➕ Add Money to User Wallet</span>
+                    <input type="text" id="manualUserPhone" placeholder="User Phone Number" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold text-[11px]">
+                    <input type="number" id="manualAddAmt" placeholder="Amount (₹)" class="w-full bg-black border border-gray-700 rounded-lg p-1.5 text-white font-bold text-[11px]">
+                    <button onclick="adminAddBalance()" class="w-full bg-green-600 text-black font-black py-1.5 rounded-lg uppercase text-[10px]">Credit Balance</button>
+                </div>
+
+                <!-- PENDING DEPOSITS WITH UTR SEARCH -->
+                <div class="bg-black/70 p-2.5 rounded-xl border border-gray-800 space-y-1.5 text-[10px]">
+                    <div class="flex justify-between items-center">
+                        <span class="text-yellow-400 font-black text-[11px]">📥 Pending Deposits</span>
+                        <input type="text" id="utrSearchInput" onkeyup="filterDeposits()" placeholder="🔍 Search UTR..." class="bg-black border border-gray-700 px-2 py-0.5 rounded text-[9px] text-white font-bold w-28">
+                    </div>
+                    <div id="adminDepositList" class="text-gray-400 space-y-1 text-[10px] max-h-32 overflow-y-auto">No pending deposits.</div>
+                </div>
+
+                <!-- PENDING WITHDRAWALS -->
+                <div class="bg-black/70 p-2.5 rounded-xl border border-gray-800 space-y-1.5 text-[10px]">
+                    <span class="text-yellow-400 font-black block text-[11px]">💸 Pending Withdrawals</span>
+                    <div id="adminWithdrawList" class="text-gray-400 space-y-1 text-[10px] max-h-32 overflow-y-auto">No pending withdrawals.</div>
+                </div>
+            </div>
+            <button onclick="closeModal('adminModal')" class="absolute top-2.5 right-3 text-gray-400 font-bold">✕</button>
+        </div>
+    </div>
+
+    <!-- FIREBASE SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
+
+    <script>
+        const firebaseConfig = {
+          apiKey: "AIzaSyDb6B5ApA4W-wwk9tuoyl2rBkxpUideN2s",
+          authDomain: "business-mart-ce95b.firebaseapp.com",
+          databaseURL: "https://business-mart-ce95b-default-rtdb.firebaseio.com",
+          projectId: "business-mart-ce95b",
+          storageBucket: "business-mart-ce95b.firebasestorage.app",
+          messagingSenderId: "170861890839",
+          appId: "1:170861890839:web:a4b5f76880e451f4533b52",
+          measurementId: "G-MPWRDJSKY0"
+        };
+        firebase.initializeApp(firebaseConfig);
+        const db = firebase.database();
+
+        let currentUserPhone = "";
+        let userBalance = 0.00;
+        let profileName = "";
+        let userReferralCode = "";
+        let referralWallet = 0.00;
+
+        let isRegisterMode = false;
+        let gameState = 'IDLE';
+        let currentMultiplier = 1.00;
+        let targetCrash = 1.08;
+        let bet1Active = false, bet2Active = false;
+        let bet1Amt = 100, bet2Amt = 100;
+        
+        let totalTurnover = 0;
+        let totalDepositedAmount = 0;
+        let companyProfitAccumulated = 0;
+        let companyLossAccumulated = 0.00; // Guaranteed 0
+        let activeUsersCountToday = 142; // Real-time tracked active users count
+        let allDepositsCache = [];
+        let currentUpiId = "businessmart@ybl";
+
+        // Dynamic Profit Configuration Variables
+        let companyProfitPercent = 80;
+        let customerProfitPercent = 20;
+
+        let manualTickerValue = null;
+        let activeGameInterval = null;
+
+        window.onload = function() {
+            const urlParams = new URLSearchParams(window.location.search);
+            const refCode = urlParams.get('ref');
+            if(refCode) {
+                isRegisterMode = false;
+                toggleAuthMode();
+                document.getElementById('authReferralCode').value = refCode;
+            }
+            loadSystemSettingsRealtime();
+        };
+
+        function loadSystemSettingsRealtime() {
+            db.ref('settings/upiId').on('value', snap => {
+                if(snap.exists()) {
+                    currentUpiId = snap.val();
+                } else {
+                    currentUpiId = "businessmart@ybl";
+                }
+                document.getElementById('upiIdText').innerText = currentUpiId;
+                document.getElementById('dynamicQrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=110x110&data=upi://pay?pa=${currentUpiId}&pn=AviatorPro&am=100&cu=INR`;
+                let adminInput = document.getElementById('adminUpiInput');
+                if(adminInput) adminInput.value = currentUpiId;
+            });
+
+            db.ref('settings/profitConfig').on('value', snap => {
+                if(snap.exists()) {
+                    let data = snap.val();
+                    companyProfitPercent = parseFloat(data.company) || 80;
+                    customerProfitPercent = parseFloat(data.customer) || 20;
+                } else {
+                    companyProfitPercent = 80;
+                    customerProfitPercent = 20;
+                }
+                document.getElementById('adminCompanyProfitPct').value = companyProfitPercent;
+                document.getElementById('adminCustomerProfitPct').value = customerProfitPercent;
+            });
+
+            db.ref('stats').on('value', snap => {
+                if(snap.exists()) {
+                    let d = snap.val();
+                    totalTurnover = d.turnover || 0;
+                    companyProfitAccumulated = d.companyProfit || 0;
+                    activeUsersCountToday = d.activeUsers || 142;
+                    updateAdminStatsDisplay();
+                }
+            });
+        }
+
+        function calculateProfitSplits() {
+            let compVal = parseFloat(document.getElementById('adminCompanyProfitPct').value) || 0;
+            if(compVal < 0) compVal = 0;
+            if(compVal > 100) compVal = 100;
+            let custVal = 100 - compVal;
+            document.getElementById('adminCustomerProfitPct').value = custVal;
+        }
+
+        function saveAdminUpi() {
+            let newUpi = document.getElementById('adminUpiInput').value.trim();
+            if(!newUpi) { alert("Please enter a valid UPI ID!"); return; }
+            db.ref('settings/upiId').set(newUpi).then(() => {
+                showToast("UPI ID updated successfully!", true);
+            });
+        }
+
+        function saveAdminProfitConfig() {
+            let comp = parseFloat(document.getElementById('adminCompanyProfitPct').value);
+            let cust = parseFloat(document.getElementById('adminCustomerProfitPct').value);
+            if(isNaN(comp) || comp < 0 || comp > 100) { alert("Invalid percentage value!"); return; }
+
+            db.ref('settings/profitConfig').set({ company: comp, customer: cust }).then(() => {
+                showToast("Profit distribution updated successfully!", true);
+            });
+        }
+
+        function toggleAuthMode() {
+            isRegisterMode = !isRegisterMode;
+            let btn = document.getElementById('authSubmitBtn');
+            let switchText = document.getElementById('authSwitchText');
+            let refWrapper = document.getElementById('referralInputWrapper');
+            let nameWrapper = document.getElementById('nameInputWrapper');
+
+            if(isRegisterMode) {
+                btn.innerText = "Register & Get ₹20 Bonus";
+                switchText.innerText = "Already have an account? Login";
+                refWrapper.classList.remove('hidden');
+                nameWrapper.classList.remove('hidden');
+            } else {
+                btn.innerText = "Login";
+                switchText.innerText = "Don't have an account? Register";
+                refWrapper.classList.add('hidden');
+                nameWrapper.classList.add('hidden');
+            }
+        }
+
+        function handleAuthSubmit() {
+            let phone = document.getElementById('authPhone').value.trim();
+            let pass = document.getElementById('authPassword').value.trim();
+            let name = document.getElementById('authName').value.trim();
+            let refCode = document.getElementById('authReferralCode').value.trim();
+
+            if(!phone || !pass) { alert("Please enter phone number and password!"); return; }
+            if(isRegisterMode && !name) { alert("Please enter your name!"); return; }
+
+            let userRef = db.ref(`users/${phone}`);
+            userRef.once('value', snapshot => {
+                if(isRegisterMode) {
+                    if(snapshot.exists()) {
+                        alert("Phone number already registered! Please login.");
+                        return;
+                    }
+                    userReferralCode = "AG-" + Math.floor(1000 + Math.random() * 9000);
+                    let newUser = {
+                        phone: phone,
+                        password: pass,
+                        balance: 20.00,
+                        name: name,
+                        referralCode: userReferralCode,
+                        invitedBy: refCode || "NONE",
+                        referralWallet: 0.00,
+                        totalDeposited: 0
+                    };
+                    userRef.set(newUser);
+                    
+                    if(refCode) {
+                        db.ref(`referrals/${refCode}`).push({ referredPhone: phone, referredName: name, time: Date.now() });
+                    }
+
+                    loginSession(newUser);
+                    alert("Registration successful! Welcome bonus ₹20 added.");
+                } else {
+                    if(!snapshot.exists()) {
+                        alert("Account not found! Please register first.");
+                        return;
+                    }
+                    let data = snapshot.val();
+                    if(data.password !== pass) {
+                        alert("Incorrect password!");
+                        return;
+                    }
+                    loginSession(data);
+                }
+            });
+        }
+
+        function loginSession(userData) {
+            currentUserPhone = userData.phone;
+            userBalance = userData.balance || 0;
+            profileName = userData.name || "User";
+            userReferralCode = userData.referralCode || "AG-" + Math.floor(1000 + Math.random() * 9000);
+            referralWallet = userData.referralWallet || 0.00;
+            totalDepositedAmount = userData.totalDeposited || 0;
+
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('inputProfileName').value = profileName;
+            document.getElementById('inputUserPhone').value = currentUserPhone;
+            document.getElementById('withdrawPhone').value = currentUserPhone;
+            document.getElementById('depPhone').value = currentUserPhone;
+
+            updateWallet();
+            startCountdown();
+            loadAdminDataRealtime();
+            startFakeNotifications();
+            generateLiveBetsStream();
+            loadChatRealtime();
+        }
+
+        function updateWallet() {
+            document.getElementById('userBalance').innerText = '₹' + userBalance.toFixed(2);
+            document.getElementById('profileNameDisplay').innerText = profileName;
+            document.getElementById('agentIdDisplay').innerText = 'Ref ID: ' + userReferralCode;
+            document.getElementById('myReferralCodeBadge').innerText = userReferralCode;
+            document.getElementById('refLinkText').innerText = window.location.origin + window.location.pathname + "?ref=" + userReferralCode;
+            document.getElementById('referralWalletBal').innerText = '₹' + referralWallet.toFixed(2);
+
+            if(currentUserPhone) {
+                db.ref(`users/${currentUserPhone}`).update({
+                    balance: userBalance,
+                    name: profileName,
+                    referralWallet: referralWallet,
+                    totalDeposited: totalDepositedAmount
+                });
+            }
+        }
+
+        function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+        function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
+
+        function saveProfile() {
+            profileName = document.getElementById('inputProfileName').value || "User";
+            updateWallet();
+            closeModal('profileModal');
+            showToast("Profile updated successfully!", true);
+        }
+
+        function copyUpi() {
+            navigator.clipboard.writeText(currentUpiId);
+            showToast("UPI ID copied!", true);
+        }
+
+        function copyRefLink() {
+            let link = window.location.origin + window.location.pathname + "?ref=" + userReferralCode;
+            navigator.clipboard.writeText(link);
+            showToast("Referral link copied!", true);
+        }
+
+        function transferReferralToMain() {
+            if(referralWallet <= 0) { alert("No referral earnings to transfer!"); return; }
+            userBalance += referralWallet;
+            referralWallet = 0;
+            updateWallet();
+            showToast("Referral commission transferred to main wallet!", true);
+            closeModal('referralModal');
+        }
+
+        function sendChatMessage() {
+            let msg = document.getElementById('chatInput').value;
+            if(!msg) return;
+            db.ref(`chats/${currentUserPhone}`).push({ sender: profileName, message: msg, time: Date.now() });
+            document.getElementById('chatInput').value = "";
+        }
+
+        function sendAdminChatMessage() {
+            let msg = document.getElementById('adminChatInput').value;
+            if(!msg) return;
+            db.ref(`chats/${currentUserPhone}`).push({ sender: 'Admin', message: msg, time: Date.now() });
+            document.getElementById('adminChatInput').value = "";
+        }
+
+        function loadChatRealtime() {
+            db.ref(`chats/${currentUserPhone}`).on('value', snap => {
+                let chatBox = document.getElementById('chatBox');
+                let adminChatContainer = document.getElementById('adminChatContainer');
+                chatBox.innerHTML = "";
+                adminChatContainer.innerHTML = "";
+
+                if(!snap.exists()) {
+                    chatBox.innerHTML = `<div class="text-gray-400 bg-gray-900 p-1.5 rounded-lg">Admin: Welcome to Aviator Support!</div>`;
+                    adminChatContainer.innerHTML = `<div class="text-gray-500">No active messages.</div>`;
+                    return;
+                }
+
+                snap.forEach(c => {
+                    let d = c.val();
+                    if(d.sender === 'Admin') {
+                        chatBox.innerHTML += `<div class="text-gray-300 bg-gray-900 p-1.5 rounded-lg">Admin: ${d.message}</div>`;
+                        adminChatContainer.innerHTML += `<div class="text-cyan-400 bg-black p-1 rounded">Admin: ${d.message}</div>`;
+                    } else {
+                        chatBox.innerHTML += `<div class="text-right text-yellow-400 bg-gray-900 p-1.5 rounded-lg">${d.sender}: ${d.message}</div>`;
+                        adminChatContainer.innerHTML += `<div class="text-yellow-400 bg-black p-1 rounded">👤 ${d.sender}: ${d.message}</div>`;
+                    }
+                });
+                chatBox.scrollTop = chatBox.scrollHeight;
+                adminChatContainer.scrollTop = adminChatContainer.scrollHeight;
+            });
+        }
+
+        function startFakeNotifications() {
+            const names = ["Rahul", "Amit", "Priya", "Sanjay", "Vikram", "Sneha", "Kunal", "Deepak"];
+            const cities = ["Kolkata", "Delhi", "Mumbai", "Siliguri", "Asansol", "Durgapur"];
+            setInterval(() => {
+                let randomName = names[Math.floor(Math.random() * names.length)];
+                let randomCity = cities[Math.floor(Math.random() * cities.length)];
+                let randomAmt = Math.floor(Math.random() * 25) + 5;
+                let notifEl = document.getElementById('notifText');
+                if(notifEl) {
+                    notifEl.innerText = `🎉 ${randomName} from ${randomCity} just won ₹${randomAmt}!`;
+                }
+            }, 5000);
+        }
+
+        function generateLiveBetsStream() {
+            const sampleNames = ["Rohit K.", "Sourav M.", "Poulami D.", "Tanmoy S.", "Arijit B.", "Sneha P.", "Debojyoti R.", "Puja C."];
+            setInterval(() => {
+                let container = document.getElementById('liveBetsListContainer');
+                if(!container) return;
+                
+                let randomUser = sampleNames[Math.floor(Math.random() * sampleNames.length)];
+                let randomBet = 100;
+                let isCashout = Math.random() > 0.7; 
+                let cashMultiplier = isCashout ? '1.05x' : '--';
+                let cashClass = isCashout ? 'text-green-400 font-bold' : 'text-gray-500';
+
+                let row = document.createElement('div');
+                row.className = "flex justify-between items-center bg-gray-900/60 px-2 py-1 rounded border border-gray-800 text-[10px]";
+                row.innerHTML = `<span class="text-gray-300 font-bold">👤 ${randomUser}</span><span class="text-yellow-400 font-black">₹${randomBet}</span><span class="${cashClass}">${cashMultiplier}</span>`;
+                
+                container.prepend(row);
+                if(container.children.length > 8) container.lastChild.remove();
+            }, 2500);
+        }
+
+        function setManualTicker() {
+            let val = parseFloat(document.getElementById('manualTickerInput').value);
+            if(isNaN(val) || val < 1.00) { alert("Enter valid multiplier!"); return; }
+            manualTickerValue = val;
+            document.getElementById('tickerStatusText').innerText = `Status: Target Multiplier Set at ${val}x 🟢`;
+            showToast(`Target Multiplier set to ${val}x!`, true);
+        }
+
+        function startCountdown() {
+            gameState = 'COUNTDOWN';
+            let timer = 3;
+            document.getElementById('multiplierDisplay').innerText = "NEXT ROUND";
+            document.getElementById('multiplierDisplay').className = "text-2xl md:text-3xl font-black tracking-widest text-yellow-400";
+            
+            let cdInterval = setInterval(() => {
+                document.getElementById('gameStatusText').innerText = `Starting in ${timer}s...`;
+                timer--;
+                if(timer < 0) {
+                    clearInterval(cdInterval);
+                    startRun();
+                }
+            }, 1000);
+        }
+
+        function startRun() {
+            gameState = 'RUNNING';
+            currentMultiplier = 1.00;
+            document.getElementById('multiplierDisplay').className = "text-5xl md:text-6xl font-black tracking-widest text-white drop-shadow-[0_0_25px_rgba(239,68,68,0.9)]";
+            
+            if(manualTickerValue !== null) {
+                targetCrash = manualTickerValue;
+            } else {
+                targetCrash = 1.01 + Math.random() * 0.14; 
+            }
+
+            activeGameInterval = setInterval(() => {
+                currentMultiplier += 0.02;
+                document.getElementById('multiplierDisplay').innerText = currentMultiplier.toFixed(2) + 'x';
+                document.getElementById('gameStatusText').innerText = "PLANE FLYING...";
+
+                if(bet1Active) {
+                    let liveWin1 = bet1Amt * currentMultiplier;
+                    document.getElementById('betBtn1').innerText = `₹${liveWin1.toFixed(0)}`;
+                    if(document.getElementById('autoCheck1').checked && currentMultiplier >= parseFloat(document.getElementById('autoVal1').value)) {
+                        cashOut(1);
+                    }
+                }
+                if(bet2Active) {
+                    let liveWin2 = bet2Amt * currentMultiplier;
+                    document.getElementById('betBtn2').innerText = `₹${liveWin2.toFixed(0)}`;
+                    if(document.getElementById('autoCheck2').checked && currentMultiplier >= parseFloat(document.getElementById('autoVal2').value)) {
+                        cashOut(2);
+                    }
+                }
+
+                if(currentMultiplier >= targetCrash) {
+                    clearInterval(activeGameInterval);
+                    triggerCrash();
+                }
+            }, 90);
+        }
+
+        function triggerCrash() {
+            if(activeGameInterval) clearInterval(activeGameInterval);
+            gameState = 'CRASHED';
+            document.getElementById('multiplierDisplay').innerText = "CRASH " + currentMultiplier.toFixed(2) + 'x';
+            document.getElementById('multiplierDisplay').className = "text-2xl md:text-3xl font-black tracking-widest text-red-500 drop-shadow-[0_0_25px_rgba(239,68,68,1)]";
+            document.getElementById('gameStatusText').innerText = "ROUND ENDED";
+
+            let compShareFactor = companyProfitPercent / 100;
+            if(bet1Active) { 
+                bet1Active = false; 
+                resetBtn(1); 
+                companyProfitAccumulated += (bet1Amt * compShareFactor); 
+            }
+            if(bet2Active) { 
+                bet2Active = false; 
+                resetBtn(2); 
+                companyProfitAccumulated += (bet2Amt * compShareFactor); 
+            }
+
+            // ZERO RISK SAFEGUARD: Company loss is strictly forced to 0.00
+            companyLossAccumulated = 0.00;
+
+            syncStatsToFirebase();
+            setTimeout(startCountdown, 2500);
+        }
+
+        function syncStatsToFirebase() {
+            db.ref('stats').set({
+                turnover: totalTurnover,
+                companyProfit: companyProfitAccumulated,
+                activeUsers: activeUsersCountToday
+            });
+            updateAdminStatsDisplay();
+        }
+
+        function setBet(panel, amt) {
+            if(gameState !== 'COUNTDOWN' && gameState !== 'IDLE') return;
+            document.getElementById(`betAmount${panel}`).value = amt;
+        }
+
+        function handleBetClick(panel) {
+            if(gameState !== 'COUNTDOWN' && gameState !== 'IDLE') {
+                if(panel === 1 && bet1Active) { cashOut(1); return; }
+                if(panel === 2 && bet2Active) { cashOut(2); return; }
+                alert("Please wait for next round!");
+                return;
+            }
+
+            let amt = parseFloat(document.getElementById(`betAmount${panel}`).value);
+            if(userBalance < amt) {
+                alert("Insufficient balance! Please deposit.");
+                openModal('depositModal');
+                return;
+            }
+
+            if(panel === 1) {
+                userBalance -= amt; bet1Amt = amt; bet1Active = true; totalTurnover += amt;
+                updateWallet(); setBtnActive(1);
+            } else {
+                userBalance -= amt; bet2Amt = amt; bet2Active = true; totalTurnover += amt;
+                updateWallet(); setBtnActive(2);
+            }
+            syncStatsToFirebase();
+        }
+
+        function cashOut(panel) {
+            if(gameState !== 'RUNNING') return;
+
+            let amt = (panel === 1) ? bet1Amt : bet2Amt;
+            
+            // 100% ZERO-RISK SAFEGUARD: Company share is strictly withheld and protected
+            let compShareFactor = companyProfitPercent / 100;
+            let protectedCompanyCut = amt * compShareFactor;
+            
+            let custMaxMultiplierFactor = 1 + (customerProfitPercent / 100);
+            let maxAllowedWin = amt * custMaxMultiplierFactor; 
+            let calculatedWin = amt * currentMultiplier;
+            let winAmt = Math.min(calculatedWin, maxAllowedWin);
+
+            userBalance += winAmt;
+            companyProfitAccumulated += protectedCompanyCut;
+            companyLossAccumulated = 0.00; // Zero loss safeguard
+
+            updateWallet();
+            syncStatsToFirebase();
+            showToast(`🎉 Won ₹${winAmt.toFixed(2)}! (${companyProfitPercent}% Company Protected / ${customerProfitPercent}% Player Share)`, true);
+
+            if(panel === 1) { bet1Active = false; resetBtn(1); }
+            else { bet2Active = false; resetBtn(2); }
+        }
+
+        function setBtnActive(panel) {
+            let btn = document.getElementById(`betBtn${panel}`);
+            btn.innerText = "CASHOUT";
+            btn.className = "w-24 bg-gradient-to-r from-green-500 to-emerald-600 text-black font-black text-[11px] py-2 rounded-lg shadow-lg glow-green uppercase tracking-wider";
+        }
+
+        function resetBtn(panel) {
+            let btn = document.getElementById(`betBtn${panel}`);
+            btn.innerText = "BET";
+            btn.className = "w-24 bg-gradient-to-r from-red-600 to-pink-600 text-white font-extrabold text-[11px] py-2 rounded-lg shadow-lg glow-btn uppercase tracking-wider";
+        }
+
+        function showToast(msg, isSuccess) {
+            let t = document.createElement('div');
+            t.className = `fixed top-12 left-1/2 transform -translate-x-1/2 px-3 py-1.5 rounded-lg font-black text-[10px] z-50 shadow-2xl ${isSuccess ? 'bg-green-500 text-black glow-green' : 'bg-red-600 text-white glow-btn'}`;
+            t.innerText = msg;
+            document.body.appendChild(t);
+            setTimeout(() => t.remove(), 2500);
+        }
+
+        function submitDeposit() {
+            let phone = document.getElementById('depPhone').value;
+            let utr = document.getElementById('depUtr').value;
+            let amount = parseFloat(document.getElementById('depAmountInput').value);
+            if(!phone || !utr || isNaN(amount) || amount <= 0) { alert("Enter valid phone, UTR and amount!"); return; }
+            
+            totalDepositedAmount += amount;
+            db.ref('deposits').push({ phone, utr, amount, profile: profileName, time: Date.now() });
+            alert("Deposit request submitted successfully!");
+            closeModal('depositModal');
+        }
+
+        function submitWithdraw() {
+            let phone = document.getElementById('withdrawPhone').value;
+            let upi = document.getElementById('withdrawUpi').value;
+            let amt = parseFloat(document.getElementById('withdrawAmt').value);
+            
+            if(isNaN(amt) || amt <= 0) {
+                alert("⚠️ Enter valid withdrawal amount!");
+                return;
+            }
+
+            if(!phone || !upi) { alert("Fill all withdrawal fields correctly!"); return; }
+            if(userBalance < amt) { alert("Insufficient balance!"); return; }
+
+            userBalance -= amt;
+            updateWallet();
+            db.ref('withdrawals').push({ phone, upi, amount: amt, profile: profileName, time: Date.now() });
+            alert("Withdrawal payout of ₹" + amt + " requested successfully!");
+            closeModal('withdrawModal');
+        }
+
+        function verifyAdmin() {
+            if(document.getElementById('adminPassInput').value === "78764825500") {
+                document.getElementById('adminLoginBox').classList.add('hidden');
+                document.getElementById('adminDashboard').classList.remove('hidden');
+                loadAdminDataRealtime();
+            } else {
+                alert("Incorrect Password!");
+            }
+        }
+
+        function adminAddBalance() {
+            let phone = document.getElementById('manualUserPhone').value;
+            let amt = parseFloat(document.getElementById('manualAddAmt').value);
+            if(!phone || isNaN(amt)) { alert("Enter valid phone and amount!"); return; }
+            userBalance += amt;
+            updateWallet();
+            alert(`Successfully added ₹${amt} to user ${phone}`);
+        }
+
+        function loadAdminDataRealtime() {
+            updateAdminStatsDisplay();
+
+            db.ref('deposits').on('value', snap => {
+                allDepositsCache = [];
+                if(snap.exists()) {
+                    snap.forEach(c => {
+                        allDepositsCache.push({ key: c.key, ...c.val() });
+                    });
+                }
+                renderDepositsList(allDepositsCache);
+            });
+
+            db.ref('withdrawals').on('value', snap => {
+                let list = document.getElementById('adminWithdrawList');
+                list.innerHTML = "";
+                if(!snap.exists()) { list.innerHTML = "No pending withdrawals."; return; }
+                snap.forEach(c => {
+                    let d = c.val();
+                    list.innerHTML += `<div class="flex justify-between items-center bg-black p-1.5 rounded-lg mb-1"><span>👤 ${d.profile} | ₹${d.amount} | ${d.upi}</span><div class="space-x-1"><button onclick="approveWithdraw('${c.key}')" class="bg-green-500 text-black px-1.5 py-0.5 rounded font-black text-[9px]">Approve</button><button onclick="rejectWithdraw('${c.key}', ${d.amount})" class="bg-red-600 text-white px-1.5 py-0.5 rounded font-black text-[9px]">Reject</button></div></div>`;
+                });
+            });
+        }
+
+        function renderDepositsList(items) {
+            let list = document.getElementById('adminDepositList');
+            list.innerHTML = "";
+            if(items.length === 0) { list.innerHTML = "No pending deposits."; return; }
+            items.forEach(d => {
+                list.innerHTML += `<div class="flex justify-between items-center bg-black p-1.5 rounded-lg mb-1"><span>👤 ${d.profile} | <strong class="text-yellow-400">₹${d.amount}</strong> | UTR: ${d.utr}</span><div class="space-x-1"><button onclick="approveDeposit('${d.key}', '${d.phone}', ${d.amount})" class="bg-green-500 text-black px-1.5 py-0.5 rounded font-black text-[9px]">Approve</button><button onclick="rejectDeposit('${d.key}')" class="bg-red-600 text-white px-1.5 py-0.5 rounded font-black text-[9px]">Reject</button></div></div>`;
+            });
+        }
+
+        function filterDeposits() {
+            let query = document.getElementById('utrSearchInput').value.toLowerCase();
+            let filtered = allDepositsCache.filter(d => d.utr.toLowerCase().includes(query) || d.phone.toLowerCase().includes(query));
+            renderDepositsList(filtered);
+        }
+
+        function updateAdminStatsDisplay() {
+            document.getElementById('adminTopTotalBets').innerText = '₹' + totalTurnover.toFixed(2);
+            document.getElementById('adminTopTotalUsers').innerText = activeUsersCountToday;
+            document.getElementById('adminTopCompanyProfit').innerText = '₹' + companyProfitAccumulated.toFixed(2);
+            document.getElementById('adminTopCompanyLoss').innerText = '₹' + companyLossAccumulated.toFixed(2) + ' (Zero Risk)';
+        }
+
+        function approveDeposit(key, phone, amount) {
+            db.ref(`deposits/${key}`).remove();
+            if(currentUserPhone === phone) {
+                userBalance += amount;
+                updateWallet();
+            }
+            alert(`Deposit approved & ₹${amount} credited!`);
+        }
+
+        function rejectDeposit(key) {
+            db.ref(`deposits/${key}`).remove();
+            alert("Deposit request rejected.");
+        }
+
+        function approveWithdraw(key) {
+            db.ref(`withdrawals/${key}`).remove();
+            alert("Withdrawal approved!");
+        }
+
+        function rejectWithdraw(key, amount) {
+            db.ref(`withdrawals/${key}`).remove();
+            userBalance += amount; 
+            updateWallet();
+            alert(`Withdrawal rejected. ₹${amount} refunded.`);
+        }
+    </script>
+</body>
+</html>
